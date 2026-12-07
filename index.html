@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alaziz Italiano Cafe | Cliffside Craft Roastery — Coonoor</title>
+  <style>
+    :root {
+      --espresso: #1c100b;
+      --roast-dark: #2c1810;
+      --lava-amber: #d96b27;
+      --lava-glow: #f29f3d;
+      --cream: #faf4ec;
+      --cream-card: #fffaf3;
+      --text-dark: #23140e;
+      --text-muted: #6b5347;
+      --border-warm: #e4d4c3;
+      --gold: #c9963b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Chocolate Star Sprinkles Canvas */
+    #sprinkle-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Top Live Ticker Bar */
+    .live-ticker-bar {
+      background: linear-gradient(90deg, var(--espresso), var(--roast-dark), var(--espresso));
+      color: var(--cream);
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(217, 107, 39, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ticker-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      background-color: #2ecc71;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(28, 16, 11, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--lava-amber);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    /* Illustrative Lava-Coffee Bird Emblem (Not a formal logo per project rules) */
+    .bird-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--lava-glow), var(--lava-amber) 60%, var(--roast-dark));
+      display: grid;
+      place-items: center;
+      animation: birdBob 2.6s ease-in-out infinite;
+    }
+
+    @keyframes birdBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-4deg); }
+    }
+
+    .brand-text h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--lava-glow);
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--lava-glow);
+    }
+
+    .cart-btn {
+      background: var(--lava-amber);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .cart-btn:hover {
+      background: var(--lava-glow);
+      color: var(--espresso);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(105deg, rgba(28, 16, 11, 0.92) 0%, rgba(44, 24, 16, 0.78) 55%, rgba(28, 16, 11, 0.65) 100%),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--cream);
+      padding: 60px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 107, 39, 0.22);
+      border: 1px solid var(--lava-amber);
+      color: var(--lava-glow);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #e6d7c8;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--lava-amber), #b85014);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(217, 107, 39, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 1.5px solid var(--lava-glow);
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--lava-glow);
+      color: var(--espresso);
+    }
+
+    /* Live Seat & Order Board Card in Hero */
+    .live-board {
+      background: rgba(28, 16, 11, 0.88);
+      border: 1px solid rgba(242, 159, 61, 0.45);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .live-board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .live-board-header h3 {
+      font-size: 1.05rem;
+      color: var(--lava-glow);
+      font-family: Georgia, serif;
+    }
+
+    .seat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .seat-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--lava-amber);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .seat-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(217, 107, 39, 0.25);
+      color: var(--lava-glow);
+      font-weight: 600;
+    }
+
+    /* Section Containers */
+    section {
+      padding: 72px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px auto;
+    }
+
+    .section-header .eyebrow {
+      color: var(--lava-amber);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-size: 0.82rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--roast-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* About & Royal Heritage + Wall Pipeline */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .story-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .story-images img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--border-warm);
+      transition: transform 0.35s ease;
+    }
+
+    .story-images img:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .story-images img.tall {
+      grid-column: span 2;
+      height: 220px;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 44px;
+    }
+
+    /* Moving / Hover Lift Box */
+    .moving-box {
+      background: var(--cream-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 24px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .moving-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--lava-amber);
+      transition: width 0.3s ease;
+    }
+
+    .moving-box:hover {
+      transform: translateY(-8px) translateX(3px);
+      border-color: var(--lava-amber);
+      box-shadow: 0 14px 28px rgba(44, 24, 16, 0.12);
+    }
+
+    .moving-box h4 {
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--roast-dark);
+      margin-bottom: 8px;
+    }
+
+    .moving-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* 3D Flip Cards Grid for Menu & Retail Packets */
+    .menu-section {
+      background: #f3e8da;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 26px;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      height: 360px;
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-card-inner,
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-warm);
+    }
+
+    .flip-front {
+      background: var(--cream-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-front img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+    }
+
+    .flip-front-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge-bestseller {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--lava-amber);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .flip-front h3 {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--roast-dark);
+    }
+
+    .flip-hint {
+      font-size: 0.8rem;
+      color: var(--lava-amber);
+      font-weight: 600;
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, var(--espresso), var(--roast-dark));
+      color: var(--cream);
+      transform: rotateY(180deg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-back h3 {
+      font-family: Georgia, serif;
+      color: var(--lava-glow);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .flip-back p {
+      font-size: 0.9rem;
+      color: #e6d7c8;
+      margin-bottom: 12px;
+    }
+
+    .spice-note {
+      font-size: 0.82rem;
+      background: rgba(217, 107, 39, 0.2);
+      border-left: 3px solid var(--lava-glow);
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-order-sm {
+      flex: 1;
+      background: var(--lava-amber);
+      color: #fff;
+      border: none;
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-order-sm:hover {
+      background: var(--lava-glow);
+      color: var(--espresso);
+    }
+
+    .btn-packet-sm {
+      flex: 1;
+      background: transparent;
+      color: var(--lava-glow);
+      border: 1px solid var(--lava-glow);
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-packet-sm:hover {
+      background: var(--lava-glow);
+      color: var(--espresso);
+    }
+
+    /* Couple Table Reservation & Map Grid */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .booking-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .booking-card h3 {
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--roast-dark);
+      margin-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--roast-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-warm);
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--lava-amber);
+    }
+
+    .map-wrapper {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-warm);
+      background: var(--cream-card);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 310px;
+      border: 0;
+      display: block;
+    }
+
+    .contact-details {
+      padding: 24px;
+    }
+
+    .contact-details p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* Slide-out Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 100%;
+      max-width: 380px;
+      height: 100vh;
+      background: var(--espresso);
+      color: var(--cream);
+      z-index: 2000;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.35s ease;
+      border-left: 2px solid var(--lava-amber);
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: var(--espresso);
+      color: #cbb8a9;
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 3px solid var(--lava-amber);
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner,
+      .story-grid,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Chocolate Star Sprinkles Canvas on Open -->
+  <canvas id="sprinkle-canvas"></canvas>
+
+  <!-- Live Seat & Craft Ticker -->
+  <div class="live-ticker-bar">
+    <div class="ticker-status">
+      <span class="pulse-dot"></span>
+      <span id="live-ticker-text">Live Seat Update: Cliff Edge Table #04 just ordered Arab Al Iizaz (Fresh Spice Infusion)</span>
+    </div>
+    <div>Est. 2022 • Near Dolphin's Nose, Coonoor • Open 9:00 AM – 10:00 PM</div>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand-title">
+        <div class="bird-emblem" title="Alaziz Lava-Coffee Bird Emblem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 7h.01" />
+            <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+            <path d="m20 7 2 .5-2 .5" />
+            <path d="M10 18v3" />
+            <path d="M14 17.75V21" />
+            <path d="M7 18a6 6 0 0 0 3.84-10.61" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Alaziz Italiano Cafe</h1>
+          <span>Cliffside Roastery • Coonoor</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#story">Our Story & Wall</a></li>
+          <li><a href="#menu">Royal Menu & Packets</a></li>
+          <li><a href="#reserve">Couple Table</a></li>
+          <li><a href="#location">Directions</a></li>
+          <li>
+            <button class="cart-btn" onclick="toggleCart()">
+              Order Bag (<span id="cart-count">0</span>)
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">Cliffside Heritage Roastery • Since 2022</span>
+        <h2>From Live Wall-to-Bottle Craft to Royal Arab &amp; Italian Blends</h2>
+        <p>
+          Perched on the misty cliffs near Dolphin's Nose in Coonoor, Alaziz Italiano Cafe brings Italian-style transparent roasting straight across our walls into your cup—infused with timed mountain spices and recipes once savored by Maharajas, British estates, and Queen Elizabeth.
+        </p>
+        <div class="hero-actions">
+          <a href="#reserve" class="btn-primary">Reserve a Couple Cliff Table</a>
+          <a href="#menu" class="btn-secondary">Explore Menu &amp; Coffee Packets</a>
+        </div>
+      </div>
+
+      <!-- Live "Who Ordered for Seat Right Now" Panel -->
+      <aside class="live-board" aria-label="Live Seat Orders">
+        <div class="live-board-header">
+          <h3>Live Cliffside Seat Board</h3>
+          <span style="font-size: 0.78rem; color: #2ecc71;">● Brewing Now</span>
+        </div>
+        <ul class="seat-list" id="live-seat-list">
+          <li class="seat-item">
+            <div>
+              <strong>Couple Table #02 (Cliff Edge)</strong><br />
+              <small style="color: #cbb8a9;">2× Arab Al Iizaz + Spice Mist</small>
+            </div>
+            <span class="seat-tag">Reserved &amp; Served</span>
+          </li>
+          <li class="seat-item">
+            <div>
+              <strong>Valley View Booth #05</strong><br />
+              <small style="color: #cbb8a9;">1× Royal British Estate Espresso + Take-Home Packet</small>
+            </div>
+            <span class="seat-tag">Wall Pipeline #3</span>
+          </li>
+          <li class="seat-item">
+            <div>
+              <strong>Couple Table #01 (Sunset Deck)</strong><br />
+              <small style="color: #cbb8a9;">2× Nilgiri Lemon Tea with Wild Honey</small>
+            </div>
+            <span class="seat-tag">Reserved</span>
+          </li>
+          <li class="seat-item">
+            <div>
+              <strong>Roastery Counter #04</strong><br />
+              <small style="color: #cbb8a9;">1× Caffè Latte (Timed Cardamom Infusion)</small>
+            </div>
+            <span class="seat-tag">Pouring Now</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Story, Royal Heritage & Wall-to-Counter Pipeline -->
+  <section id="story">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Est. 2022 • Coonoor Cliffside</span>
+        <h2>Where Italian Engineering Meets Royal Coffee Heritage</h2>
+        <p>
+          Watch every roast travel live across our glass wall conduits—from Italian-inspired roasting drums into sealed bottles and straight onto our counter, layered with aromatic spices added at exact thermal intervals.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-images">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" alt="Artisan Espresso Extraction" />
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" alt="Roasted Coffee Beans and Spices" />
+          <img class="tall" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80" alt="Cliffside Cafe Ambience" />
+        </div>
+
+        <div>
+          <h3 style="font-family: Georgia, serif; font-size: 1.6rem; color: var(--roast-dark); margin-bottom: 14px;">
+            A Cup Fit for Maharajas, British Planters &amp; Queen Elizabeth
+          </h3>
+          <p style="margin-bottom: 14px; color: var(--text-muted);">
+            Since opening our cliffside doors in 2022 near Dolphin's Nose, Alaziz Italiano Cafe has curated rare historical coffee lineages—from ancient royal spiced decoctions favored by Indian Rajas and colonial Nilgiri estate roasts to heritage blends celebrated during Queen Elizabeth's era.
+          </p>
+          <p style="margin-bottom: 20px; color: var(--text-muted);">
+            Unlike ordinary cafes, our roasting and bottling pipeline runs visibly across the cafe wall before descending directly to the serving counter. Love a blend? Pick up a freshly sealed packet straight from the line.
+          </p>
+          <a href="tel:9823478698" class="btn-primary">Call Roastery Desk: +91 98234 78698</a>
+        </div>
+      </div>
+
+      <!-- Moving Hover Boxes: 4-Stage Wall Process -->
+      <div class="pipeline-steps">
+        <div class="moving-box">
+          <h4>01. Live Wall Roasting</h4>
+          <p>Green Nilgiri &amp; Arabian beans enter our visible Italian-style glass and copper wall conduits right before your eyes.</p>
+        </div>
+        <div class="moving-box">
+          <h4>02. Timed Spice Infusion</h4>
+          <p>Cardamom, saffron, cinnamon, and clove are introduced at precise roast temperatures to unlock layered royal aromas.</p>
+        </div>
+        <div class="moving-box">
+          <h4>03. Wall-to-Bottle Seal</h4>
+          <p>Freshly ground blends travel overhead into airtight glass bottles for take-home packets or descend straight to the bar.</p>
+        </div>
+        <div class="moving-box">
+          <h4>04. Cliffside Counter Pour</h4>
+          <p>Brewed to order and served at your cliff-edge couple table overlooking the misty Coonoor valley.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Flip Menu & Take-Home Packets -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Hover or Tap Cards to Flip</span>
+        <h2>Signature Brews &amp; Take-Home Packets</h2>
+        <p>
+          Move your cursor over any drink card to flip it around, inspect its timed spice profile, order for your cafe seat, or add a sealed coffee packet to your bag.
+        </p>
+      </div>
+
+      <div class="flip-grid">
+        <!-- Card 1: Bestseller Arab Al Iizaz -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="badge-bestseller">★ #1 Bestseller</span>
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Arab Al Iizaz Signature Coffee" />
+              <div class="flip-front-body">
+                <div>
+                  <h3>Arab Al Iizaz</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted);">Royal spiced Arabian-Italian velvet roast</p>
+                </div>
+                <span class="flip-hint">Hover to flip &amp; order →</span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <h3>Arab Al Iizaz</h3>
+                <p>Our crown jewel. Slow-roasted dark Arabica infused with green cardamom and saffron threads at peak crema.</p>
+                <div class="spice-note"><strong>Spice Timing:</strong> Cardamom at 195°C • Saffron finish</div>
+              </div>
+              <div class="order-actions">
+                <button class="btn-order-sm" onclick="event.stopPropagation(); addToCart('Arab Al Iizaz (Cafe Cup)')">Order Cup</button>
+                <button class="btn-packet-sm" onclick="event.stopPropagation(); addToCart('Arab Al Iizaz (250g Packet)')">Buy Packet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Caffè Latte -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80" alt="Caffè Latte" />
+              <div class="flip-front-body">
+                <div>
+                  <h3>Caffè Latte</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted);">Silky micro-foam over Italian wall-roast espresso</p>
+                </div>
+                <span class="flip-hint">Hover to flip &amp; order →</span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <h3>Caffè Latte</h3>
+                <p>Double-shot wall-piped espresso layered with velvety Nilgiri farm milk and a hint of roasted nutmeg.</p>
+                <div class="spice-note"><strong>Spice Timing:</strong> Nutmeg dust post-steam</div>
+              </div>
+              <div class="order-actions">
+                <button class="btn-order-sm" onclick="event.stopPropagation(); addToCart('Caffè Latte (Cafe Cup)')">Order Cup</button>
+                <button class="btn-packet-sm" onclick="event.stopPropagation(); addToCart('Italian Latte Roast (250g Packet)')">Buy Packet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Royal Heritage Espresso -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80" alt="Royal Heritage Espresso" />
+              <div class="flip-front-body">
+                <div>
+                  <h3>Royal Heritage Espresso</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted);">Inspired by Raja &amp; Queen Elizabeth era estates</p>
+                </div>
+                <span class="flip-hint">Hover to flip &amp; order →</span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <h3>Royal Heritage Espresso</h3>
+                <p>Single-origin high-altitude Coonoor estate shot honoring the colonial and royal blends served to Queen Elizabeth.</p>
+                <div class="spice-note"><strong>Spice Timing:</strong> Clove &amp; black peppercorn kiss</div>
+              </div>
+              <div class="order-actions">
+                <button class="btn-order-sm" onclick="event.stopPropagation(); addToCart('Royal Heritage Espresso (Cafe Cup)')">Order Cup</button>
+                <button class="btn-packet-sm" onclick="event.stopPropagation(); addToCart('Royal Estate Espresso (250g Packet)')">Buy Packet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Cliffside Americano -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=800&q=80" alt="Cliffside Americano" />
+              <div class="flip-front-body">
+                <div>
+                  <h3>Cliffside Americano</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted);">Crisp mountain spring water &amp; bold crema</p>
+                </div>
+                <span class="flip-hint">Hover to flip &amp; order →</span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <h3>Cliffside Americano</h3>
+                <p>Pure aromatic clarity crafted for misty Coonoor mornings, highlighting natural cocoa and toasted almond notes.</p>
+                <div class="spice-note"><strong>Spice Timing:</strong> Cinnamon bark infusion</div>
+              </div>
+              <div class="order-actions">
+                <button class="btn-order-sm" onclick="event.stopPropagation(); addToCart('Cliffside Americano (Cafe Cup)')">Order Cup</button>
+                <button class="btn-packet-sm" onclick="event.stopPropagation(); addToCart('Americano Estate Blend (250g Packet)')">Buy Packet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Lemon Tea with Honey -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80" alt="Lemon Tea with Wild Honey" />
+              <div class="flip-front-body">
+                <div>
+                  <h3>Lemon Tea with Honey</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted);">Nilgiri golden flush, fresh citrus &amp; forest honey</p>
+                </div>
+                <span class="flip-hint">Hover to flip &amp; order →</span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <h3>Lemon Tea with Honey</h3>
+                <p>Hand-plucked Nilgiri leaves steeped with sun-ripened hill lemon and raw wildflower honey.</p>
+                <div class="spice-note"><strong>Spice Timing:</strong> Crushed ginger &amp; star anise</div>
+              </div>
+              <div class="order-actions">
+                <button class="btn-order-sm" onclick="event.stopPropagation(); addToCart('Lemon Tea with Honey (Cup)')">Order Cup</button>
+                <button class="btn-packet-sm" onclick="event.stopPropagation(); addToCart('Nilgiri Honey-Lemon Tea (Packet)')">Buy Packet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: Ancient Raja Qahwa -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=800&q=80" alt="Ancient Raja Qahwa" />
+              <div class="flip-front-body">
+                <div>
+                  <h3>Ancient Raja Qahwa</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted);">Traditional royal Arabic-Indian spiced brew</p>
+                </div>
+                <span class="flip-hint">Hover to flip &amp; order →</span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <h3>Ancient Raja Qahwa</h3>
+                <p>Lightly roasted golden Arabica boiled with royal spices, served in traditional brass-accented cups.</p>
+                <div class="spice-note"><strong>Spice Timing:</strong> Triple-stage cardamom &amp; rosewater</div>
+              </div>
+              <div class="order-actions">
+                <button class="btn-order-sm" onclick="event.stopPropagation(); addToCart('Ancient Raja Qahwa (Cup)')">Order Cup</button>
+                <button class="btn-packet-sm" onclick="event.stopPropagation(); addToCart('Royal Qahwa Spice Blend (250g)')">Buy Packet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Couple Table Inquiry & Location Map -->
+  <section id="reserve">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Cliffside Seating &amp; Directions</span>
+        <h2>Reserve a Couple Table or Visit Us Near Dolphin's Nose</h2>
+        <p>
+          Book an intimate cliff-edge table for two, pre-order your favorite brew for arrival, or follow the map straight to our viewpoint roastery in Coonoor.
+        </p>
+      </div>
+
+      <div class="booking-grid">
+        <!-- Couple Table Reservation Form -->
+        <div class="booking-card">
+          <h3>Couple Table &amp; Seat Inquiry</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+            Your reservation updates our live cliffside seat board immediately.
+          </p>
+          <form id="couple-booking-form" onsubmit="submitReservation(event)">
+            <div class="form-group">
+              <label for="guest-name">Couple / Guest Name</label>
+              <input type="text" id="guest-name" required placeholder="e.g., Aarav &amp; Meera" />
+            </div>
+            <div class="form-group">
+              <label for="guest-phone">Phone / WhatsApp Number</label>
+              <input type="tel" id="guest-phone" required placeholder="e.g., 9823478698" />
+            </div>
+            <div class="form-group">
+              <label for="seat-zone">Preferred Cliffside Spot</label>
+              <select id="seat-zone">
+                <option value="Couple Cliff Edge Table (2 Seats)">Couple Cliff Edge Table (2 Seats)</option>
+                <option value="Sunset Valley Deck (2 Seats)">Sunset Valley Deck (2 Seats)</option>
+                <option value="Live Wall-Roastery Counter (2 Seats)">Live Wall-Roastery Counter (2 Seats)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="visit-time">Preferred Time (9:00 AM – 10:00 PM)</label>
+              <input type="time" id="visit-time" required value="17:30" />
+            </div>
+            <div class="form-group">
+              <label for="pre-order-drink">Pre-Order Drink for Seat</label>
+              <select id="pre-order-drink">
+                <option value="2× Arab Al Iizaz (Bestseller)">2× Arab Al Iizaz (Bestseller)</option>
+                <option value="2× Caffè Latte">2× Caffè Latte</option>
+                <option value="2× Lemon Tea with Honey">2× Lemon Tea with Honey</option>
+                <option value="2× Royal Heritage Espresso">2× Royal Heritage Espresso</option>
+                <option value="Decide at Table">Decide at Table</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+              Confirm Couple Reservation
+            </button>
+          </form>
+        </div>
+
+        <!-- Map & Contact -->
+        <div id="location" class="map-wrapper">
+          <iframe
+            title="Alaziz Italiano Cafe near Dolphin's Nose Coonoor"
+            src="https://maps.google.com/maps?q=Dolphin's%20Nose%20Coonoor&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="contact-details">
+            <h3 style="font-family: Georgia, serif; color: var(--roast-dark); margin-bottom: 12px;">
+              Visit Alaziz Italiano Cafe
+            </h3>
+            <p><strong>Location:</strong> Cliffside Road, Near Dolphin's Nose Viewpoint, Coonoor, Nilgiris, Tamil Nadu</p>
+            <p><strong>Hours:</strong> Daily, 9:00 AM – 10:00 PM</p>
+            <p><strong>Direct Contact:</strong> <a href="tel:9823478698" style="color: var(--lava-amber); font-weight: 700;">+91 98234 78698</a></p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Dolphin's+Nose+Coonoor" target="_blank" rel="noopener" class="btn-primary">
+                Open Google Maps Directions
+              </a>
+              <a href="https://wa.me/919823478698?text=Hello%20Alaziz%20Italiano%20Cafe%2C%20I%20would%20like%20to%20inquire%20about%20a%20couple%20table." target="_blank" rel="noopener" class="btn-secondary" style="color: var(--roast-dark);">
+                WhatsApp Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-out Online Order Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Online Order Bag">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 12px;">
+        <h3 style="font-family: Georgia, serif; color: var(--lava-glow);">Your Cafe &amp; Packet Bag</h3>
+        <button onclick="toggleCart()" style="background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer;">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <p style="color: #cbb8a9; font-size: 0.9rem;">Your bag is empty. Flip any menu card to add drinks for your seat or take-home coffee packets.</p>
+      </div>
+    </div>
+
+    <div>
+      <button onclick="checkoutOrder()" class="btn-primary" style="width: 100%; justify-content: center;">
+        Send Order to Counter / WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Alaziz Italiano Cafe</strong> — Cliffside Craft Roastery • Established 2022</p>
+    <p>Near Dolphin's Nose, Coonoor • Open 9:00 AM – 10:00 PM • Phone: 9823478698</p>
+    <p style="font-size: 0.8rem; opacity: 0.75; margin-top: 10px;">
+      Inspired by artisanal Italian roasteries &amp; BigCup craft aesthetics.
+    </p>
+  </footer>
+
+  <script>
+    /* 1. Chocolate Star Sprinkles Burst on Page Open */
+    (function launchChocolateStars() {
+      const canvas = document.getElementById('sprinkle-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const colors = ['#3b1e12', '#5c2e16', '#8c471c', '#d96b27', '#c9963b'];
+      const stars = [];
+
+      for (let i = 0; i < 65; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: -20 - Math.random() * height * 0.6,
+          size: 6 + Math.random() * 7,
+          speedY: 2.2 + Math.random() * 3.5,
+          speedX: (Math.random() - 0.5) * 2.2,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        });
+      }
+
+      function drawStar(cx, cy, spikes, outerRadius, innerRadius, rotation, color, alpha) {
+        let rot = (Math.PI / 2) * 3;
+        let x = cx;
+        let y = cy;
+        const step = Math.PI / spikes;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(cx, cy);
+        ctx.rotate(rotation);
+        ctx.beginPath();
+        ctx.moveTo(0, -outerRadius);
+        for (let i = 0; i < spikes; i++) {
+          x = Math.cos(rot) * outerRadius;
+          y = Math.sin(rot) * outerRadius;
+          ctx.lineTo(x, y);
+          rot += step;
+
+          x = Math.cos(rot) * innerRadius;
+          y = Math.sin(rot) * innerRadius;
+          ctx.lineTo(x, y);
+          rot += step;
+        }
+        ctx.lineTo(0, -outerRadius);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        frame++;
+        let active = false;
+
+        stars.forEach((s) => {
+          s.y += s.speedY;
+          s.x += s.speedX;
+          s.rotation += s.rotSpeed;
+          if (frame > 130) {
+            s.alpha = Math.max(0, s.alpha - 0.015);
+          }
+          if (s.alpha > 0 && s.y < height + 30) {
+            active = true;
+            drawStar(s.x, s.y, 5, s.size, s.size * 0.45, s.rotation, s.color, s.alpha);
+          }
+        });
+
+        if (active) {
+          requestAnimationFrame(animate);
+        } else {
+          canvas.remove();
+        }
+      }
+
+      animate();
+    })();
+
+    /* 2. Online Order Bag Logic */
+    const cart = [];
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('open');
+    }
+
+    function addToCart(itemName) {
+      cart.push(itemName);
+      renderCart();
+      document.getElementById('cart-drawer').classList.add('open');
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      document.getElementById('cart-count').textContent = cart.length;
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color: #cbb8a9; font-size: 0.9rem;">Your bag is empty. Flip any menu card to add drinks for your seat or take-home coffee packets.</p>';
+        return;
+      }
+      container.innerHTML = cart
+        .map(
+          (item, idx) => `
+          <div class="cart-item">
+            <span>${item}</span>
+            <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#f29f3d;cursor:pointer;font-weight:bold;">Remove</button>
+          </div>`
+        )
+        .join('');
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        alert('Please add a coffee cup or take-home packet first.');
+        return;
+      }
+      const message = encodeURIComponent(
+        'Hello Alaziz Italiano Cafe! I would like to place an order:\n• ' + cart.join('\n• ')
+      );
+      window.open('https://wa.me/919823478698?text=' + message, '_blank');
+    }
+
+    /* 3. Couple Reservation + Live Seat Board Update */
+    function submitReservation(event) {
+      event.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const zone = document.getElementById('seat-zone').value;
+      const time = document.getElementById('visit-time').value;
+      const drink = document.getElementById('pre-order-drink').value;
+
+      const seatList = document.getElementById('live-seat-list');
+      const li = document.createElement('li');
+      li.className = 'seat-item';
+      li.innerHTML = `
+        <div>
+          <strong>${zone} — ${name}</strong><br />
+          <small style="color: #cbb8a9;">${drink} • Reserved for ${time}</small>
+        </div>
+        <span class="seat-tag">Just Reserved</span>
+      `;
+      seatList.prepend(li);
+
+      document.getElementById('live-ticker-text').textContent =
+        `Live Seat Update: ${name} just reserved ${zone} (${drink})`;
+
+      alert(`Thank you, ${name}! Your couple reservation for ${zone} at ${time} has been added to our live seat board.`);
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
